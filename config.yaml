@@ -1,0 +1,47 @@
+dataset:
+  full: geo_dataset
+  type: parquet
+tf_idf_matrix:
+  name: tf_idf_sparse_matrix
+  type: npz
+tf_idf_features:
+  name: features
+  type: parquet
+data_aug_params:
+  nlp_vocab: pt_core_news_lg
+  nlp_language: pt
+  translator_model: facebook/nllb-200-distilled-600M
+  unmasker_model: neuralmind/bert-base-portuguese-cased
+  src_lang: por_Latn
+  tgt_lang: deu_Latn
+finetuning_params:
+  base_model: meta-llama/Llama-3.1-8B-Instruct
+  model_name: "Llama-3.1-8B-Instruct"
+  peft_name: "lora"
+  artifact_path: "model_artifacts/"
+  max_length: 768
+  train_split: 0.8
+  epochs: 10
+  batch_size: 2
+  grad_accum: 2
+  logging_steps: 150
+  weight_decay: 0.01
+  warmup_steps: 612
+  gradient_checkpoints: True
+  report_to: "wandb"
+  logging_strategy: "steps"
+  evaluation_strategy: "epoch"
+  save_strategy: "epoch"
+  fp16: False
+  bf16: True
+  tf32: True
+  dataloader_num_workers: 8
+  dataloader_pin_memory: True
+  optim: "adamw_bnb_8bit"
+  load_best_model: True
+  greater_is_better: False
+  metric_for_best_model: "eval_loss"
+sql_validation:
+  input_file: "data/validation_dataset.json"
+  output_file: "data/predictions.json"
+
